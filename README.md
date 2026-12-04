@@ -109,8 +109,8 @@ IsAlive = true. Я решил задавать это значение авто�
 
 | Сейчас | `TryStart` | `TryFinish` | `TryCancel` |
 | --- | --- | --- | --- |
-| `Open` | → `Assigned` | отказ | → `Cancelled` |
-| `Assigned` | отказ | → `Completed` | → `Cancelled` |
+| `Open` |  `Assigned` | отказ |  `Cancelled` |
+| `Assigned` | отказ |  `Completed` |  `Cancelled` |
 | `Completed` | отказ | отказ | отказ |
 | `Cancelled` | отказ | отказ | отказ |
 
