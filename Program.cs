@@ -67,7 +67,7 @@ Console.WriteLine($"Опыт Зейда после завершения: {twohan
 Console.WriteLine($"Повторное завершение: {training.TryFinish()}");
 Console.WriteLine($"Опыт Зейда после повтора: {twohanded.Experience}");
 
-GameCharacter? found = squad.FindCharacterByName("Зейд");
-if (found != null) {
-    Console.WriteLine($"\nНайден в отряде: {found.Name}, его опыт: {found.Experience}");
+GameCharacter? foundZeyd = squad.FindCharacterByName("Зейд");
+if (foundZeyd != null) {
+    Console.WriteLine($"\nНайден в отряде: {foundZeyd.Name}, его опыт: {foundZeyd.Experience}");
 }
