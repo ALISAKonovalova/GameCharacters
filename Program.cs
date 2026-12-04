@@ -44,3 +44,30 @@ foreach (GameCharacter character in members) {
 }
 
 Console.WriteLine($"\nЗдоровых (от 100): {squad.CountHealthy(100)}");
+
+
+// Тренировка
+Console.WriteLine("\n--- Тренировка ---");
+Training training = new Training(1, "Тяжелая тренировка", 50, 20);
+
+// Успешный старт
+Console.WriteLine($"Старт тренировки для Зейда: {training.TryStart(twohanded)}");
+Console.WriteLine($"Тренировка: {training.GetInfo()}");
+Console.WriteLine($"Опыт Зейда до завершения: {twohanded.Experience}");
+
+// опытка завершить без назначения (или с другим персонажем - отказ)
+Training badTraining = new Training(2, "Пустая тренировка", 10, 5);
+Console.WriteLine($"Завершение без старта: {badTraining.TryFinish()}");
+
+//Успешное завершение
+Console.WriteLine($"Завершение тренировки: {training.TryFinish()}");
+Console.WriteLine($"Опыт Зейда после завершения: {twohanded.Experience}");
+
+//Отказ повтора
+Console.WriteLine($"Повторное завершение: {training.TryFinish()}");
+Console.WriteLine($"Опыт Зейда после повтора: {twohanded.Experience}");
+
+GameCharacter? found = squad.FindCharacterByName("Зейд");
+if (found != null) {
+    Console.WriteLine($"\nНайден в отряде: {found.Name}, его опыт: {found.Experience}");
+}
