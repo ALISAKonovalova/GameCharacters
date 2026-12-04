@@ -4,8 +4,7 @@ GameCharacter twohanded = new GameCharacter("Зейд", "Двуручник", 1,
 GameCharacter mage = new GameCharacter("Аделин", "Маг", 1, 40, 70, 40, 55);
 GameCharacter tank = new GameCharacter("Деон", "Танк", 1, 60, 150, 60, 40);
 
-mage.IsAlive = false;
-mage.Health = 0; 
+mage.TakeDamage(1000); 
 
 // Выводим карточки персонажей 
 Console.WriteLine($"\nПерсонаж 1: {twohanded.Name}, Класс: {twohanded.ClassType}, Уровень: {twohanded.Level}, Здоровье: {twohanded.Health}, Выносливость: {twohanded.Endurance}, Жив: {twohanded.IsAlive}, Сила: {twohanded.Strength}, Скорость: {twohanded.Speed}");
@@ -14,12 +13,12 @@ Console.WriteLine($"Персонаж 3: {tank.Name}, Класс: {tank.ClassType
 
 Console.WriteLine("\n--- Проверка методов ---");
 
-//  Проверка урона
+// Проверка урона
 Console.WriteLine($"\nЗдоровье Зейда до урона: {twohanded.Health}");
 twohanded.TakeDamage(30); 
 Console.WriteLine($"Здоровье Зейда после урона (30): {twohanded.Health}");
 
-//  Проверка лечения
+// Проверка лечения
 twohanded.Heal(10); 
 Console.WriteLine($"Здоровье Зейда после лечения (+10): {twohanded.Health}");
 
@@ -32,6 +31,7 @@ Console.WriteLine($"Выносливость Зейда после траты (5
 twohanded.RestoreEndurance(20); 
 Console.WriteLine($"Выносливость Зейда после отдыха (+20): {twohanded.Endurance}");
 
-//  Проверка недопустимого действия 
+// Проверка недопустимого действия 
 twohanded.RestoreEndurance(-5); 
 Console.WriteLine($"Выносливость Зейда после попытки (-5): {twohanded.Endurance}");
+
